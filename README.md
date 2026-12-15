@@ -89,6 +89,12 @@ python3 -m unittest discover -s tests -v
 
 The CLI prints Chinese text. With `--rate`, use values from 0 to 100, so `8` means 8%. A nonpositive baseline or a negative final value yields only the endpoints and the difference. The calculator cannot establish causality or statistical significance.
 
+## How to evaluate a rewrite
+
+Compare [12 fictional draft and revision pairs](evaluation/comparisons.md) or [run a blinded review](evaluation/README.md) with your own outputs. Score facts, ownership and clarity separately. The 20 automated tests check the calculator, fixtures and scoring logic. Human ratings have yet to be collected.
+
+[Review guide](evaluation/README.md) · [Changelog](CHANGELOG.md)
+
 ## Privacy and project files
 
 Use fictional or anonymized records in public issues. Remove contact details, client names and internal metrics before sharing. Check your host model’s data settings before pasting personal material. The calculator makes no network calls.

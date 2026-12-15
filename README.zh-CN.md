@@ -88,6 +88,12 @@ python3 -m unittest discover -s tests -v
 
 `--rate` 接收 0 到 100 的百分数值，输入 8 表示 8%。基数小于或等于零或终值为负时仅报告差额。脚本不判断分组是否合理、样本是否充分或因果关系是否成立。
 
+## 如何评估改写质量
+
+查看 [12 组虚构改写对照](evaluation/comparisons.md)，或用自己的两组输出[生成盲评表](evaluation/README.md)，分别评价事实、归因和表达。20 项自动化测试检查指标计算、案例数据与计分逻辑。真人评分尚未开展。
+
+[评测指南](evaluation/README.md) · [版本记录](CHANGELOG.md)
+
 ## 维护与隐私
 
 - [SKILL.md](SKILL.md) 负责审阅与改写，[agents/openai.yaml](agents/openai.yaml) 提供展示名称和示例指令。
