@@ -1,6 +1,6 @@
 # ProofBullet 用例集
 
-[返回首页](../README.md) · [查看规则](../SKILL.md)
+[返回中文首页](../README.zh-CN.md) · [English](showcase.en.md) · [查看规则](../SKILL.md)
 
 所有人物、数字与场景均为虚构。把每条原始记录单独交给助手，用核对项检查结果。措辞可以变化，事实边界保持一致。
 

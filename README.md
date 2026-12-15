@@ -1,93 +1,98 @@
-# ProofBullet
+![ProofBullet — Make every bullet count.](assets/banner.png)
 
-**让简历上的每个数字，都能经得起下一句追问。**
+<p align="center">
+  <a href="SKILL.md"><img src="assets/skill.svg" alt="Agent Skill for Codex"></a>
+  <a href="README.zh-CN.md"><img src="assets/language.svg" alt="English and Chinese"></a>
+  <a href="scripts/change.py"><img src="assets/python.svg" alt="Python 3.9+ for the optional calculator"></a>
+</p>
 
-A bilingual résumé editing skill for AI agents. Turn rough notes into concise, evidence-backed bullets and check the math behind growth claims.
+<p align="center">
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a> &nbsp; / &nbsp;
+  <a href="#quick-start">Quick start</a> · <a href="examples/showcase.en.md">Five examples</a> · <a href="#check-the-numbers">Calculator</a>
+</p>
 
-[看改写案例](examples/showcase.md) · [查看技能规则](SKILL.md) · [核算指标](scripts/change.py) · [English quick start](#english-quick-start)
+**ProofBullet turns rough notes into résumé bullets you can defend in an interview.** Give your agent a few facts and a target role. It checks the numbers, separates your work from team results and asks about the one missing detail that could change the claim.
 
-## 30 秒看懂
+## Before and after
 
-> 我整理了 2,400 条客服记录，给退款和物流问题定了分类规则。质检每周用它来抽样。能不能写成搭建智能客服平台？
+![Animated example showing an 8% control rate, a 12% test rate and a separate team metric](assets/demo-en.gif)
 
-**建议放进简历**
+**Before** · “I designed a test for searches with no results. Retry rates were 8% in the control group and 12% in the test group. Our team had 15% more paying users that month.”
 
-> 为 2,400 条客服记录制定退款、物流等问题的分类规则，整理分类型样本，供质检团队每周抽检。
+**After** · Designed a test of the no-results page. The retry rate was **4 percentage points higher** in the test group than in the control group (12% vs. 8%).
 
-**为什么这样写**
+The 15% figure covers the whole team. To connect it to this test, you would need payment data for each group. A useful interview question remains **“How many people found what they needed on the second try?”**
 
-分类规则、样本规模和使用频率都可以追问。平台开发、模型训练和准确率提升仍需另外的依据。若申请 AI 产品岗，可以继续补充一个真实的分类冲突和解决方式，说明你如何做产品判断。
+## Quick start
 
-## 适用场景
-
-| 原始素材 | ProofBullet 的处理 |
-| --- | --- |
-| “关注人数从 150 涨到 450” | 保留起止值，写增长 200% 或增至原来的 3 倍 |
-| “转化率从 8% 到 12%” | 区分提升 4 个百分点与相对增长 50% |
-| “我设计实验，销售额也涨了” | 区分个人工作、同期团队结果与可证明的增量 |
-| “只有交付物，没拿到业务数据” | 写明交付对象、具体用途与复用场景，不补造数字 |
-
-以上及案例页均使用虚构素材。查看 [中英双语示例与面试追问](examples/showcase.md)。
-
-## 快速开始
-
-在支持目录式 Agent Skills 的环境中，将本项目放进对应的技能目录，文件夹命名为 `proofbullet`。例如，使用本地 Codex 时可在目标工作区执行下面的命令。已有同名目录时先检查其内容。
+From the workspace where you want to use the skill, clone it into a new directory.
 
 ```sh
 git clone https://github.com/reminderxxx/ProofBullet.git .agents/skills/proofbullet
 ```
 
-也可直接把 [SKILL.md](SKILL.md) 作为编辑要求交给助手。改写依赖宿主模型，计算脚本只使用 Python 标准库，不调用外部 API。
+Open a new Codex session in that workspace and try this prompt. You can also give [SKILL.md](SKILL.md) directly to an assistant. The host model writes the bullet. Python is optional for the arithmetic check.
 
 ```text
-用 $proofbullet 把下面这段经历改成适合 AI 产品实习的两条简历要点。
-每条控制在 80 字内。区分我的工作和团队指标，最后问一个最值得补充的问题。
+Use $proofbullet to write one English résumé bullet for a product internship.
+Keep my contribution separate from the team's results. Ask one follow-up question.
 
-我独立设计了搜索无结果页的对照测试，和工程师一起上线。
-实验组二次搜索率 12%，对照组 8%。当月团队付费用户多了 15%。
-我把测试过程做成复测清单，下一次发版时同事用过。
+I reviewed 2,400 support tickets. When a ticket mentioned both a refund and
+a delivery issue, I used the customer's last explicit request to classify it.
+I documented examples for the QA team's weekly review.
 ```
 
-**参考输出**
+> Reviewed 2,400 support tickets. Used the customer's last explicit request to classify tickets involving both refunds and delivery issues, and documented examples for weekly QA reviews.
 
-- 独立设计搜索无结果页对照测试，与工程师协作上线。实验组二次搜索率为 12%，较对照组高 4 个百分点。
-- 将测试步骤整理成复测清单，供团队在下一次发版时复用。
+**Follow-up** · How did you classify a ticket when the customer’s final reply was just “OK”?
 
-最值得补充的问题是二次搜索后有多少人找到了目标内容。二次搜索率只能说明再次尝试的比例。团队月度付费用户的变化也需要额外证据才能归因到这个实验。
+## What the skill checks
 
-## 独立运行指标核算
+| In your notes | In the rewrite |
+| --- | --- |
+| “We shipped it.” | Name the step you owned and who helped you ship it. |
+| “Membership tripled.” | Keep the endpoints. Going from 150 to 450 means 200% growth. |
+| “We started at zero.” | Report the count, such as 0 to 42 submissions. |
+| “Nobody measured the impact.” | Say who used the deliverable and what they used it for. |
 
-在项目根目录运行，推荐 Python 3.9 或更高版本。
+See [five worked examples](examples/showcase.en.md), including two ways to describe the same project for product and operations roles. All examples and animations use fictional data. The animations illustrate the editing process. The skill runs inside your agent.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["Notes and target role"] --> B["Identify your work and its users"]
+    B --> C{"Comparable numbers?"}
+    C -->|Yes| D["Check units and baseline"]
+    C -->|No| E["Describe the deliverable and its use"]
+    D --> F["Check attribution and draft the bullet"]
+    E --> F
+    F --> G["Ask about missing evidence"]
+```
+
+## Check the numbers
+
+The [calculator](scripts/change.py) runs independently with the Python standard library. From the repository root, try the following commands.
 
 ```sh
-python3 scripts/change.py 150 450
 python3 scripts/change.py 8 12 --rate
+python3 scripts/change.py 150 450
 python3 scripts/change.py 0 42
 python3 -m unittest discover -s tests -v
 ```
 
-```text
-150 → 450，变化 300，相对变化 200%，终值为原值的 3 倍
-8% → 12%，变化 4 个百分点，相对变化 50%，终值为原值的 1.5 倍
-0 → 42，变化 42
-```
+| Input | How to read the result |
+| --- | --- |
+| `8 12 --rate` | 8% to 12% is a difference of 4 percentage points, or 50% relative to 8%. |
+| `150 450` | The count rose by 300 to 3 times the original value. |
+| `0 42` | The count rose by 42. Relative growth is undefined. |
 
-`--rate` 接收 0 到 100 的百分数值，输入 8 表示 8%。基数小于或等于零或终值为负时仅报告差额。脚本不判断分组是否合理、样本是否充分或因果关系是否成立。
+The CLI prints Chinese text. With `--rate`, use values from 0 to 100, so `8` means 8%. A nonpositive baseline or a negative final value yields only the endpoints and the difference. The calculator cannot establish causality or statistical significance.
 
-## 维护与隐私
+## Privacy and project files
 
-- [SKILL.md](SKILL.md) 负责审阅与改写，[agents/openai.yaml](agents/openai.yaml) 提供展示名称和示例指令。
-- [tests/test_change.py](tests/test_change.py) 检查指标计算和非法输入。模型措辞会随上下文变化，可用案例页中的核对项人工复查。
-- 提交问题或案例时请使用虚构数据，移除联系方式、原始简历、客户名称和内部业务信息。向模型发送材料前，请核对所在环境的数据处理规则。
+Use fictional or anonymized records in public issues. Remove contact details, client names and internal metrics before sharing. Check your host model’s data settings before pasting personal material. The calculator makes no network calls.
 
-## English quick start
+[Skill instructions](SKILL.md) · [Agent metadata](agents/openai.yaml) · [Tests](tests/test_change.py) · [Logo](assets/logo.png)
 
-Load the folder as an agent skill named `proofbullet`, or give the agent [these instructions](SKILL.md). Try the following prompt.
-
-> Use $proofbullet to turn my notes into two English product résumé bullets. Separate my contribution from team outcomes. Keep the original denominator and flag any claim that needs evidence.
-
-See [the English example](examples/showcase.md#4-english-product-analytics) for an input, a rewrite and a follow-up question. For a standalone percentage check, run `python3 scripts/change.py 8 12 --rate`. The CLI prints its results in Chinese.
-
-## 设计参考
-
-[resumx/skills](https://github.com/resumx/skills) 的成果表达方式、[repo-to-resume](https://github.com/keananwongso/repo-to-resume) 对事实依据的处理，以及 [jsun969 的中英简历示例](https://gist.github.com/jsun969/2e2f0e15e5da6ff756915e4e9969fba8)。
+**Inspiration** · [resumx/skills](https://github.com/resumx/skills) · [repo-to-resume](https://github.com/keananwongso/repo-to-resume) · [jsun969’s bilingual résumé](https://gist.github.com/jsun969/2e2f0e15e5da6ff756915e4e9969fba8)
